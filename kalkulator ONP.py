@@ -1,10 +1,10 @@
 def zamiana_na_onp(wyr):
-    waga = {"+": 1, "-": 1, "*": 2, "/": 2, "^": 3}
+    waga = {"+": 1, "-": 1, "*": 2, "/": 2}
     stos = []
     output = []
     for i in wyr.replace("(", " ( ").replace(")", " ) ").split():
         if i in waga:
-            while stos and stos [-1] != "(" and (waga[stos[-1]] > waga[i] or (waga[stos[-1]] == waga[i] and i != "^")):
+            while stos and stos[-1] != "(" and (waga[stos[-1]] > waga[i]):
                 output.append(stos.pop())
             stos.append(i)
         elif i == "(":
@@ -24,8 +24,7 @@ def oblicz(wyr):
     operacje = {"+": lambda a, b: a + b,
         "-": lambda a, b: b - a,
         "*": lambda a, b: a * b,
-        "/": lambda a, b: b / a,
-        "^": lambda a, b: b ** a}
+        "/": lambda a, b: b / a}
 
     for i in wyr.split():
         if i in operacje:
