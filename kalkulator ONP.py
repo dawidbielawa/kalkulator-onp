@@ -17,6 +17,7 @@ def zamiana_na_onp(wyr):
             output.append(i)
     while stos:
         output.append(stos.pop())
+
     return " ".join(output)
 
 def oblicz(wyr):
@@ -25,16 +26,22 @@ def oblicz(wyr):
         "-": lambda a, b: b - a,
         "*": lambda a, b: a * b,
         "/": lambda a, b: b / a}
-
-    for i in wyr.split():
-        if i in operacje:
-            x = stos.pop()
-            y = stos.pop()
-            stos.append(operacje[i](x, y))
-        else:
-            stos.append(float(i))
-    return stos[0]
+    if "(" or ")" in wyr:
+        return "Złe nawiasy"
+    else:
+        for i in wyr.split():
+            if i in operacje:
+                try:
+                    x = stos.pop()
+                    y = stos.pop()
+                    stos.append(operacje[i](x, y))
+                except ZeroDivisionError:
+                    return "Nie możesz dzielić przez 0"
+                    break
+            else:
+                stos.append(float(i))
+        return stos[0]
 
 wyr = str(input("Wpisz wyrazenie: "))
-print(oblicz(zamiana_na_onp(wyr)))
 print(zamiana_na_onp(wyr))
+print(oblicz(zamiana_na_onp(wyr)))
